@@ -14,7 +14,6 @@ import net.minecraft.client.render.model.json.ModelTransformationMode;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.EntityType;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.Arm;
 
 public class GauntletHandRenderer {
     private static final ItemStack GAUNTLET_STACK = new ItemStack(CrimsonStormMod.CRIMSON_GAUNTLET);
@@ -35,11 +34,10 @@ public class GauntletHandRenderer {
                             return;
                         }
 
-                        // Aligned vertically along the arm bone so the compression sleeve wraps cleanly from shoulder to wrist
                         matrices.push();
-                        this.getContextModel().setArmAngle(Arm.RIGHT, matrices);
-                        matrices.translate(-0.031f, -0.06f, 0.0f);
-                        matrices.scale(0.96f, 1.0f, 0.96f);
+                        this.getContextModel().rightArm.rotate(matrices);
+                        matrices.translate(0.0f, -0.38f, 0.0f);
+                        matrices.scale(0.94f, 0.96f, 0.94f);
 
                         MinecraftClient.getInstance().getItemRenderer().renderItem(
                                 player,
