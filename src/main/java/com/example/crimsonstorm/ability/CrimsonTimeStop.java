@@ -1,6 +1,7 @@
 package com.example.crimsonstorm.ability;
 
 import com.example.crimsonstorm.network.CrimsonNetworking;
+import com.example.crimsonstorm.sound.CrimsonSounds;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -39,13 +40,17 @@ public class CrimsonTimeStop {
         player.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, DURATION_TICKS, 1, false, false));
         player.addStatusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, DURATION_TICKS, 1, false, false));
 
+        if (player.getWorld() instanceof ServerWorld sw) {
+            CrimsonVfx.playTimeStopVfx(sw, player.getPos());
+        }
+
         player.getWorld().playSound(
                 null,
                 player.getBlockPos(),
-                SoundEvents.ENTITY_WARDEN_SONIC_BOOM,
+                CrimsonSounds.SANDEVISTAN_PULSE,
                 SoundCategory.PLAYERS,
-                1.3f,
-                0.5f
+                1.4f,
+                0.95f
         );
 
         player.sendMessage(Text.literal("§4§lБАГРОВАЯ ОСТАНОВКА ВРЕМЕНИ §c(10 сек)"), true);
@@ -77,7 +82,6 @@ public class CrimsonTimeStop {
             if (!tickManager.isFrozen()) {
                 tickManager.setFrozen(true);
             }
-            // Freeze nearby mobs' velocity so they stay completely suspended in mid-air
             if (casterUuid != null) {
                 ServerPlayerEntity caster = server.getPlayerManager().getPlayer(casterUuid);
                 if (caster != null && caster.getWorld() instanceof ServerWorld sw) {

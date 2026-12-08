@@ -1,0 +1,34 @@
+{
+  "sandevistan_pulse": {
+    "sounds": [
+      {
+        "name": "crimsonstorm:sandevistan_pulse",
+        "stream": false
+      }
+    ]
+  },
+  "cyber_slash": {
+    "sounds": [
+      {
+        "name": "crimsonstorm:cyber_slash",
+        "stream": false
+      }
+    ]
+  },
+  "redline_surge": {
+    "sounds": [
+      {
+        "name": "crimsonstorm:redline_surge",
+        "stream": false
+      }
+    ]
+  },
+  "crimson_impact": {
+    "sounds": [
+      {
+        "name": "crimsonstorm:crimson_impact",
+        "stream": false
+      }
+    ]
+  }
+}
